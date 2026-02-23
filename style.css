@@ -1,0 +1,229 @@
+/* --- Root Variables for Global Styling --- */
+:root {
+    --primary: #00ff88;
+    --primary-dark: #00cc6e;
+    --danger: #ff4b2b;
+    --dark-bg: #0b0b0b;
+    --card-bg: #1a1a1a;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-dim: #bbbbbb;
+    --gold: #ffd700;
+}
+
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Modals (Setup & Support) --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(15px);
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.brand-name { font-size: 2rem; letter-spacing: 2px; margin-bottom: 10px; }
+.badge { font-size: 0.8rem; background: var(--primary); color: #000; padding: 2px 8px; border-radius: 4px; vertical-align: middle; }
+
+.gender-toggle { display: flex; gap: 15px; margin: 25px 0; }
+.g-option {
+    flex: 1; padding: 15px; border-radius: 12px; border: 1px solid var(--glass-border);
+    background: transparent; color: white; cursor: pointer; transition: 0.3s;
+}
+.g-option.active { background: var(--primary); color: #000; border-color: var(--primary); }
+
+.safety-agreement { text-align: left; margin-bottom: 25px; font-size: 0.9rem; color: var(--text-dim); }
+.check-item { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+
+.btn-start {
+    width: 100%; padding: 16px; border-radius: 12px; border: none;
+    background: var(--primary); font-weight: bold; cursor: pointer; font-size: 1rem;
+}
+
+/* --- Header Styling --- */
+.app-header {
+    height: 60px; padding: 0 20px; background: #111;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+}
+select.chat-input {
+    background: var(--dark-bg);
+    color: white;
+    padding: 10px;
+    border: 1px solid var(--glass-border);
+    margin-top: 5px;
+    outline: none;
+    cursor: pointer;
+}
+
+.header-left { display: flex; align-items: center; gap: 20px; }
+.logo { font-weight: 800; color: var(--primary); font-size: 1.4rem; }
+
+.status-indicator { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-dim); }
+.pulse {
+    width: 8px; height: 8px; background: var(--primary); border-radius: 50%;
+    box-shadow: 0 0 0 rgba(0, 255, 136, 0.4); animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); } }
+
+.icon-btn { background: transparent; border: none; color: white; font-size: 1.2rem; cursor: pointer; margin-left: 15px; }
+
+/* --- Main Layout --- */
+.content-wrapper { display: flex; flex: 1; height: calc(100vh - 95px); }
+
+/* --- REVISED: Vertical Side-by-Side Video Grid --- */
+.video-grid {
+    flex: 2; 
+    position: relative; 
+    background: #000;
+    display: flex; 
+    flex-direction: row; /* Horizontal alignment for videos */
+    gap: 4px; /* Gap between two videos */
+    padding: 4px;
+}
+
+.video-wrapper { 
+    position: relative; 
+    flex: 1; 
+    height: 100%; 
+    overflow: hidden; 
+    background: #111;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Labels for videos */
+.overlay-info {
+    position: absolute; 
+    bottom: 15px; 
+    left: 15px; 
+    background: rgba(0,0,0,0.6);
+    padding: 6px 12px; 
+    border-radius: 8px; 
+    font-size: 0.8rem; 
+    color: var(--primary);
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* Local video specific (No longer floating, now part of the grid) */
+#local-video {
+    width: 100%;
+    height: 100%;
+}
+
+/* Floating Sidebar for Reactions and Report */
+.floating-sidebar {
+    position: absolute; 
+    bottom: 30px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    display: flex; 
+    flex-direction: row; /* Buttons now horizontal */
+    gap: 15px; 
+    z-index: 30;
+    background: rgba(0,0,0,0.4);
+    padding: 10px 20px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.action-btn {
+    width: 45px; height: 45px; border-radius: 50%; border: none;
+    background: var(--glass); color: white; cursor: pointer;
+    transition: 0.3s; display: flex; align-items: center; justify-content: center;
+}
+.action-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-5px); }
+.action-btn.report { color: var(--danger); }
+
+/* --- Chat Sidebar --- */
+.chat-sidebar {
+    width: 380px; background: var(--card-bg); display: flex; flex-direction: column;
+    border-left: 1px solid var(--glass-border);
+}
+
+.messages {
+    flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+}
+
+.system-msg { text-align: center; color: var(--text-dim); font-size: 0.8rem; margin: 10px 0; }
+
+.chat-controls { padding: 20px; background: #111; display: flex; flex-direction: column; gap: 15px; }
+
+.input-row { display: flex; gap: 10px; }
+#chat-input {
+    flex: 1; background: var(--dark-bg); border: 1px solid var(--glass-border);
+    padding: 12px 18px; border-radius: 25px; color: white; outline: none;
+}
+
+#send-btn {
+    background: var(--primary); border: none; width: 45px; height: 45px;
+    border-radius: 50%; cursor: pointer;
+}
+
+.main-buttons { display: flex; gap: 10px; }
+.btn-stop { flex: 1; padding: 14px; border-radius: 10px; border: none; background: #333; color: white; font-weight: bold; cursor: pointer; }
+.btn-next { flex: 2; padding: 14px; border-radius: 10px; border: none; background: var(--primary); color: #000; font-weight: bold; cursor: pointer; }
+
+/* --- Ad Footer (Minimized) --- */
+.ad-footer { height: 35px; background: #000; border-top: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; }
+.ad-banner { font-size: 9px; color: #444; letter-spacing: 2px; }
+
+/* Floating Emoji Animation */
+.floating-emoji {
+    position: absolute; pointer-events: none;
+    animation: floatUp 2s ease-in-out forwards;
+    z-index: 100; font-size: 2.5rem;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .content-wrapper { flex-direction: column; }
+    .video-grid { flex-direction: column; height: 60%; } /* Stacks vertically on mobile */
+    .chat-sidebar { width: 100%; height: 40%; border-left: none; }
+    .floating-sidebar { bottom: 10px; padding: 5px 15px; gap: 10px; }
+    .action-btn { width: 38px; height: 38px; }
+}
+.settings-select {
+    width: 100%; background: #222; color: white; padding: 10px;
+    border-radius: 8px; border: 1px solid var(--glass-border); margin-top: 5px;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NexChat | Global Premium Video Chat</title>
+    
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="setup-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h1 class="brand-name">NEXCHAT <span class="badge">PRO</span></h1>
+            <p class="modal-desc">Connect with random people worldwide instantly.</p>
+            
+            <div class="gender-selection-area">
+                <p class="label-text">Select Your Gender:</p>
+                <div class="gender-toggle">
+                    <button class="g-option active" onclick="setGender('male', this)">
+                        <i class="fas fa-mars"></i> Male
+                    </button>
+                    <button class="g-option" onclick="setGender('female', this)">
+                        <i class="fas fa-venus"></i> Female
+                    </button>
+                </div>
+            </div>
+
+            <div class="safety-agreement">
+                <div class="check-item">
+                    <input type="checkbox" id="age-confirm">
+                    <label for="age-confirm">I am 18+ years of age.</label>
+                </div>
+                <div class="check-item">
+                    <input type="checkbox" id="terms-confirm">
+                    <label for="terms-confirm">I agree to the <a href="policies.html">Community Guidelines</a>.</label>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="initiateApp()">
+                START CHATTING <i class="fas fa-rocket"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="support-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2 class="text-gold"><i class="fas fa-coffee"></i> Support NexChat</h2>
+            <p>Help us keep the servers running 24/7.</p>
+            <div class="donation-options">
+                <div class="wallet-info">
+                    <span><i class="fab fa-paypal"></i> PayPal:</span>
+                    <code>payments@nexchat.io</code>
+                </div>
+                <div class="wallet-info">
+                    <span><i class="fab fa-bitcoin"></i> Bitcoin (BTC):</span>
+                    <code>bc1qxy2kgdy...address</code>
+                </div>
+            </div>
+            <button class="btn-close" onclick="closeModal('support-modal')">CLOSE</button>
+        </div>
+    </div>
+    <div id="settings-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <h2 style="color: var(--primary);"><i class="fas fa-cog"></i> Settings</h2>
+        <div style="text-align: left; margin: 20px 0;">
+            <p>Select Camera:</p>
+            <select id="video-source" class="settings-select"></select>
+            <p style="margin-top:15px;">Select Microphone:</p>
+            <select id="audio-source" class="settings-select"></select>
+        </div>
+        <button class="btn-next" style="width: 100%; margin-bottom: 10px;" onclick="applySettings()">SAVE</button>
+        <button class="btn-stop" style="width: 100%;" onclick="closeModal('settings-modal')">CLOSE</button>
+    </div>
+</div>
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo">NEXCHAT</div>
+            <div class="status-indicator">
+                <span class="pulse"></span>
+                <span id="user-count">Scanning...</span> Online
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" title="Donation" onclick="openModal('support-modal')">
+                <i class="fas fa-heart text-gold"></i>
+            </button>
+            <button class="icon-btn" title="Settings" onclick="openSettings()">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="video-grid">
+            <div class="video-wrapper remote-box">
+                <video id="remote-video" autoplay playsinline></video>
+                <div class="overlay-info">Stranger</div>
+                
+                <div id="reaction-container"></div>
+            </div>
+
+            <div class="video-wrapper local-box">
+                <video id="local-video" autoplay muted playsinline></video>
+                <div class="overlay-info">You</div>
+                
+                <div class="video-ad">AD SPACE <img src="myimg.jpg" alt=""></div>
+            </div>
+
+            <div class="floating-sidebar">
+                <button class="action-btn report" onclick="handleReport()" title="Report & Skip">
+                    <i class="fas fa-flag"></i>
+                </button>
+                <button class="action-btn reaction" onclick="triggerReaction('❤️')">❤️</button>
+                <button class="action-btn reaction" onclick="triggerReaction('😂')">😂</button>
+                <button class="action-btn reaction" onclick="triggerReaction('🔥')">🔥</button>
+            </div>
+        </section>
+
+        <aside class="chat-sidebar">
+            <div id="message-container" class="messages">
+                <div class="system-msg">Welcome to NexChat. Click "Next" to find a partner.</div>
+            </div>
+            
+            <div class="chat-controls">
+                <div class="input-row">
+                    <input type="text" id="chat-input" placeholder="Say something nice..." autocomplete="off">
+                    <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="main-buttons">
+                    <button class="btn-stop" id="stop-chat-btn" onclick="terminateSession()">STOP</button>
+                    <button class="btn-next" id="next-peer-btn" disabled>NEXT ➔</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="ad-footer">
+        <div class="ad-banner"><img style="width: 50px;" src="myimg.jpg" alt=""></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
